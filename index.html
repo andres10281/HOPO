@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOPE - Fundaciones para Comunidades Afro e Indígenas del Pacífico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>✨ HOPE</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#fundaciones">Fundaciones</a></li>
+                    <li><a href="#solicitar-ayuda">Solicitar Ayuda</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Hero -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>HOPE - Esperanza para Comunidades del Pacífico</h2>
+                    <p>Conectamos personas con discapacidad física de comunidades afro e indígenas del Pacífico colombiano con fundaciones que pueden ayudar.</p>
+                    <p class="hero-subtitle">Servicios exclusivos para comunidades del Pacífico colombiano</p>
+                    <button class="btn-primary" onclick="scrollToSection('fundaciones')">Buscar Fundaciones</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de Búsqueda -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-box">
+                    <h3>Busca la fundación que necesitas</h3>
+                    <div class="search-filters">
+                        <input type="text" id="searchInput" placeholder="Buscar por nombre, ubicación o tipo de ayuda..." 
+                               onkeyup="filterFundaciones()">
+                        <select id="tipoAyuda" onchange="filterFundaciones()">
+                            <option value="">Todos los tipos de ayuda</option>
+                            <option value="movilidad">Movilidad</option>
+                            <option value="rehabilitacion">Rehabilitación</option>
+                            <option value="equipamiento">Equipamiento</option>
+                            <option value="educacion">Educación</option>
+                            <option value="empleo">Empleo</option>
+                            <option value="apoyo">Apoyo Psicológico</option>
+                        </select>
+                        <select id="ubicacion" onchange="filterFundaciones()">
+                            <option value="">Todas las ubicaciones</option>
+                            <option value="Buenaventura">Buenaventura</option>
+                            <option value="Tumaco">Tumaco</option>
+                            <option value="Quibdó">Quibdó</option>
+                            <option value="Guapi">Guapi</option>
+                            <option value="Timbiquí">Timbiquí</option>
+                            <option value="López de Micay">López de Micay</option>
+                            <option value="El Charco">El Charco</option>
+                            <option value="Istmina">Istmina</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de Fundaciones -->
+        <section id="fundaciones" class="fundaciones-section">
+            <div class="container">
+                <h2>Fundaciones Disponibles</h2>
+                <p class="section-subtitle">Servicios especializados para comunidades afro e indígenas del Pacífico colombiano</p>
+                <div id="fundacionesList" class="fundaciones-grid">
+                    <!-- Las fundaciones se cargarán dinámicamente con JavaScript -->
+                </div>
+                <div id="noResults" class="no-results" style="display: none;">
+                    <p>No se encontraron fundaciones que coincidan con tu búsqueda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista Detallada de Fundación (Modal) -->
+        <div id="fundacionModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeFundacionModal()">&times;</span>
+                <div id="fundacionDetalle">
+                    <!-- Contenido se cargará dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Solicitud de Ayuda -->
+        <section id="solicitar-ayuda" class="solicitud-section">
+            <div class="container">
+                <h2>Solicitar Ayuda</h2>
+                <p class="section-subtitle">Completa este formulario para solicitar ayuda de las fundaciones disponibles</p>
+                <form id="solicitudForm" class="solicitud-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="solicitudNombre">Nombre Completo *</label>
+                            <input type="text" id="solicitudNombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="solicitudEdad">Edad *</label>
+                            <input type="number" id="solicitudEdad" min="1" max="120" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="solicitudComunidad">Comunidad *</label>
+                            <select id="solicitudComunidad" required>
+                                <option value="">Selecciona tu comunidad</option>
+                                <option value="afro">Afrocolombiana</option>
+                                <option value="indigena">Indígena</option>
+                                <option value="ambas">Ambas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="solicitudUbicacion">Ubicación *</label>
+                            <select id="solicitudUbicacion" required>
+                                <option value="">Selecciona tu ubicación</option>
+                                <option value="Buenaventura">Buenaventura</option>
+                                <option value="Tumaco">Tumaco</option>
+                                <option value="Quibdó">Quibdó</option>
+                                <option value="Guapi">Guapi</option>
+                                <option value="Timbiquí">Timbiquí</option>
+                                <option value="López de Micay">López de Micay</option>
+                                <option value="El Charco">El Charco</option>
+                                <option value="Istmina">Istmina</option>
+                                <option value="otra">Otra</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="solicitudTelefono">Teléfono de Contacto *</label>
+                            <input type="tel" id="solicitudTelefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="solicitudEmail">Email (opcional)</label>
+                            <input type="email" id="solicitudEmail">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="solicitudTipoAyuda">Tipo de Ayuda Necesitada *</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="tipoAyuda" value="movilidad"> Movilidad</label>
+                            <label><input type="checkbox" name="tipoAyuda" value="rehabilitacion"> Rehabilitación</label>
+                            <label><input type="checkbox" name="tipoAyuda" value="equipamiento"> Equipamiento</label>
+                            <label><input type="checkbox" name="tipoAyuda" value="educacion"> Educación</label>
+                            <label><input type="checkbox" name="tipoAyuda" value="empleo"> Empleo</label>
+                            <label><input type="checkbox" name="tipoAyuda" value="apoyo"> Apoyo Psicológico</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="solicitudFundacion">Fundación de Interés (opcional)</label>
+                        <select id="solicitudFundacion">
+                            <option value="">Selecciona una fundación</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="solicitudDescripcion">Describe tu situación y necesidades *</label>
+                        <textarea id="solicitudDescripcion" rows="6" required placeholder="Cuéntanos sobre tu situación, tipo de discapacidad y qué tipo de ayuda necesitas..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Enviar Solicitud de Ayuda</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Formulario de Contacto -->
+        <section id="contacto" class="contact-section">
+            <div class="container">
+                <h2>¿Eres una fundación? Únete a nuestra red</h2>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre de la Fundación</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Descripción de servicios</label>
+                        <textarea id="mensaje" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Enviar Solicitud</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 HOPE. Todos los derechos reservados.</p>
+            <p>Servicios exclusivos para comunidades afro e indígenas del Pacífico colombiano.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
